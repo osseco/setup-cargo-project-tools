@@ -7,14 +7,18 @@ cpt_version_gt() {
   local a="$1"
   local b="$2"
   local a1 a2 a3 b1 b2 b3
+  if [[ ! "$a" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || ! "$b" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    printf 'cpt_version_gt: not X.Y.Z: %q %q\n' "$a" "$b" >&2
+    return 1
+  fi
   IFS=. read -r a1 a2 a3 <<<"$a"
   IFS=. read -r b1 b2 b3 <<<"$b"
-  if ((a1 != b1)); then
-    ((a1 > b1))
-  elif ((a2 != b2)); then
-    ((a2 > b2))
+  if ((10#$a1 != 10#$b1)); then
+    ((10#$a1 > 10#$b1))
+  elif ((10#$a2 != 10#$b2)); then
+    ((10#$a2 > 10#$b2))
   else
-    ((a3 > b3))
+    ((10#$a3 > 10#$b3))
   fi
 }
 

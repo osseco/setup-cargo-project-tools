@@ -287,6 +287,12 @@ expect_ok "version gt minor numeric" cpt_version_gt 1.10.0 1.9.9
 expect_ok "version gt major" cpt_version_gt 2.0.0 1.99.99
 expect_fail "version gt equal" cpt_version_gt 1.2.3 1.2.3
 expect_fail "version gt older" cpt_version_gt 1.2.3 1.3.0
+expect_fail "version gt rejects a short version" cpt_version_gt 1.2 1.2.3
+expect_fail "version gt rejects a short version on the right" cpt_version_gt 1.2.3 1.2
+expect_ok "version gt compares leading zeros" cpt_version_gt 1.08.0 1.7.9
+inject="$tmp/injected"
+expect_fail "version gt rejects arithmetic input" cpt_version_gt "x[\$(touch $inject)]" 0.0.0
+if [[ -e "$inject" ]]; then fail "version gt evaluated its input"; else pass "version gt does not evaluate its input"; fi
 
 
 # --- build image helpers
