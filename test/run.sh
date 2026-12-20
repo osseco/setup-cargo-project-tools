@@ -197,6 +197,11 @@ printf 'ID=ubuntu\nVERSION_CODENAME=focal\n' >"$tmp/os-release"
 expect_fail "no image for another release" cpt_container_image "$tmp/os-release" "$tmp/images"
 printf 'ID=alpine\n' >"$tmp/os-release"
 expect_fail "no image without a codename" cpt_container_image "$tmp/os-release" "$tmp/images"
+printf 'ID=ubuntu\nVERSION_CODENAME=noble\n' >"$tmp/os-release"
+printf 'ubuntu:noble one\nubuntu:noble two\n' >"$tmp/images"
+expect_fail "no image when a release is listed twice" cpt_container_image "$tmp/os-release" "$tmp/images"
+printf 'ubuntu:noble\n' >"$tmp/images"
+expect_fail "no image when the entry has none" cpt_container_image "$tmp/os-release" "$tmp/images"
 
 while read -r key image; do
   [[ -z "$key" || "$key" == \#* ]] && continue

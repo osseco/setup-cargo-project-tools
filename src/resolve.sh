@@ -49,6 +49,7 @@ if [[ "$RUNNER_OS" == "Linux" && "$INPUT_SANDBOX" == "container" && "$INPUT_INST
     fi
   else
     container_image="$(cpt_container_image /etc/os-release "$GITHUB_ACTION_PATH/container-images")"
+    cpt_check_image "$container_image" "default build image in container-images"
   fi
   if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
     cpt_error "sandbox: container builds the tools in a Docker container, and Docker isn't available here. In a job container or on a runner without Docker, set sandbox: cpt."
