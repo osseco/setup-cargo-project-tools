@@ -4,11 +4,11 @@ How AI agents work in this repository. What the action does, and how to use it: 
 
 ## Commits
 
-Agents never commit. The maintainer reviews and signs every commit. The one exception is the update pull request that `cargo-project-tools-update.yml` commits as its GitHub App (signed by GitHub).
+Agents commit on a feature branch, publish it with `savant-publish`, and open the pull request with `gh`. The maintainer reviews and merges. `savant-publish` recreates the commits through the GitHub API as the App, so GitHub signs them and the local author identity doesn't survive.
 
-- Never run `git commit`, `git tag`, `git push`, or anything that rewrites history (`rebase`, `reset --hard`, `commit --amend`, force pushes).
-- Work in reviewable chunks. At the end of each chunk, stage exactly that chunk's files with explicit paths (`git add <path>…`, never `git add -A` or `git add .`), show `git diff --cached --stat`, and propose a commit message. Staged means "commit this". Then wait until the maintainer has committed before starting the next chunk. On requested changes, edit and re-stage.
-- Staging is the only git write an agent does.
+- Never commit or push to `main`. Work on a `type/short_description` branch (see [Branches](#branches)).
+- One change per branch and pull request. Stage explicit paths (`git add <path>…`, never `git add -A` or `git add .`).
+- Don't rewrite history (`rebase`, `reset --hard`, `commit --amend`, force pushes) unless the maintainer asks for it. After a requested rebase or amend, republish with `savant-publish --force`.
 
 Messages use [Conventional Commits](https://www.conventionalcommits.org/):
 
@@ -39,7 +39,7 @@ Prefix every command that downloads crates with `sfw` (`sfw cargo …`). cargo-p
 
 ## Checks
 
-Run `pre-commit run --all-files` before handing over a chunk. It runs shellcheck, the unit tests, the version rules self-check, zizmor, actionlint and basic file checks.
+Run `pre-commit run --all-files` before publishing. It runs shellcheck, the unit tests, the version rules self-check, zizmor, actionlint and basic file checks.
 
 It needs these on PATH: `bash`, `shellcheck`, `zizmor`, `actionlint`, `pre-commit`, and `jq` for the annotation tests (skipped without it).
 
