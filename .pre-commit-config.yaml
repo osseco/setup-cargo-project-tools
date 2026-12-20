@@ -20,7 +20,7 @@ repos:
         name: unit tests
         entry: bash test/run.sh
         language: system
-        files: ^(src/|scripts/|test/run\.sh$|cargo-project-tools\.(version|sha256)$|README\.md$)
+        files: ^(src/|scripts/|test/run\.sh$|cargo-project-tools\.(version|sha256)$|container-images$|README\.md$)
         pass_filenames: false
       - id: zizmor
         name: zizmor
