@@ -264,6 +264,17 @@ if command -v jq >/dev/null 2>&1; then
   expect_lines "hostile values are escaped" . \
     '::warning file=.project-tools/crates/hexyl/Cargo.lock,title=X%2C%3A in hexyl::p@1: a%0A::error::b %2525 c%0D' \
     '{"version":1,"kind":"advisory","tool":"hexyl",'"$lock"',"line":0,"id":"X,:","package":"p","package_version":"1","title":"a\n::error::b %25 c\r","severity":"warning"}'
+  expect_lines "advisory with a malformed affected field" . \
+    '::warning title=RUSTSEC-5 in a tool::p@1: t' \
+    '{"version":1,"kind":"advisory","affected":"x","id":"RUSTSEC-5","package":"p","package_version":"1","title":"t","severity":"warning"}'
+  # shellcheck disable=SC2016 # backticks are part of the message
+  expect_lines "review pending with a malformed previous field" . \
+    '::error title=Build review%3A hexyl::build-script libc has no decision. Decide it with `cargo project-tools review hexyl` where you work, then commit build-review.toml.' \
+    '{"version":1,"kind":"review-pending","tool":"hexyl","item":{"type":"build-script","package":"libc","previous":"x"}}'
+  expect_lines "a malformed record does not hide later ones" . \
+    '::warning title=RUSTSEC-6 in a tool::p@1: t' \
+    '{"version":1,"kind":"review-pending","tool":"hexyl","item":"x"}' \
+    '{"version":1,"kind":"advisory","id":"RUSTSEC-6","package":"p","package_version":"1","title":"t","severity":"warning"}'
   expect_lines "unexpected file, line and tool are dropped" . \
     '::error title=Targets%3A a tool::This runner builds for x86_64-unknown-linux-gnu, which isn'"'"'t in the tool'"'"'s targets. Add it to project-tools.toml where you work, then commit it.' \
     '{"version":1,"kind":"target-missing","tool":"../x","file":"../../etc/passwd","line":4,"targets":["x86_64-unknown-linux-gnu"]}'

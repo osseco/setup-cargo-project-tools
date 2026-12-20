@@ -11,6 +11,7 @@ def prop: data | gsub(":"; "%3A") | gsub(","; "%2C");
 def str: if . == null then "" else tostring end;
 def list: if type == "array" then map(tostring) | join(", ") else str end;
 def nonempty: type == "array" and length > 0;
+def object_or_empty: if type == "object" then . else {} end;
 
 def crate_name: type == "string" and test("^[A-Za-z0-9_-]{1,64}$");
 def tool: if (.tool | crate_name) then .tool else null end;
@@ -38,21 +39,27 @@ def advisory:
     (.id | str) + " in " + (tool // "a tool");
     (.package | str) + "@" + (.package_version | str) + ": " + (.title | str)
     + (if (.patched | nonempty) then " (patched: " + (.patched | list) + ")" else "" end)
-    + (if (.affected.os | nonempty) then " (only on: " + (.affected.os | list) + ")" else "" end)
+    + (if (.affected | object_or_empty | .os | nonempty) then " (only on: " + (.affected.os | list) + ")" else "" end)
     + (if tool == "cargo-project-tools" then
         ". Update setup-cargo-project-tools, or accept it in .project-tools/self-audit-ignore.toml."
       elif (.fix | type) == "string" then ". Fix: " + .fix
       else "" end));
 
 def review_pending:
-  command("error"; "Build review: " + (tool // "a tool");
-    (.item.type | str) + " " + (.item.package | str)
-    + (if .item.version then "@" + (.item.version | str) else "" end)
-    + (if .item.path then " " + (.item.path | str) else "" end)
-    + " has no decision"
-    + (if (.item.previous.changed | nonempty) then " (changed: " + (.item.previous.changed | list) + ")" else "" end)
-    + ". Decide it with `cargo project-tools review " + (tool // "<tool>")
-    + "` where you work, then commit build-review.toml.");
+  if (.item | type) != "object" then empty
+  else
+    .item as $item
+    | command("error"; "Build review: " + (tool // "a tool");
+        ($item.type | str) + " " + ($item.package | str)
+        + (if $item.version then "@" + ($item.version | str) else "" end)
+        + (if $item.path then " " + ($item.path | str) else "" end)
+        + " has no decision"
+        + (if ($item.previous | object_or_empty | .changed | nonempty) then
+            " (changed: " + ($item.previous | object_or_empty | .changed | list) + ")"
+          else "" end)
+        + ". Decide it with `cargo project-tools review " + (tool // "<tool>")
+        + "` where you work, then commit build-review.toml.")
+  end;
 
 def annotation($failed):
   if .kind == "advisory" then advisory
