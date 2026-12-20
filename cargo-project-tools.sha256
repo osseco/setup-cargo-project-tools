@@ -1,4 +1,4 @@
-0255e86a2771fff3f8110bdbb61427c66cfdd4e317b4dbeed092f29b779c5368  cargo-project-tools-x86_64-unknown-linux-musl
-9c32528f8e03332d365028063f58500572ae0084a0400dfe892d88ddeeea8564  cargo-project-tools-aarch64-unknown-linux-musl
-7df3dfa907fbbfd8ffe4fc666853e2b88e0846051453ace27a497d9536e5b656  cargo-project-tools-aarch64-apple-darwin
-5ae83d02c3e027cb56a1ac6682d0a6b68b5e7b62533a823e60af6cb88b59ddbe  cargo-project-tools-x86_64-pc-windows-msvc.exe
+b61253f0024c8b7ee46f1b345379fd4c199984d803e1668de77ada84e9c4df96  cargo-project-tools-x86_64-unknown-linux-musl
+5e025ac7ace1e9f9cc8d4797c2a031fc7b8f655e4d153d665f5df08b7474c41d  cargo-project-tools-aarch64-unknown-linux-musl
+a51a506b15a0b297c490ebe7b1ec5cb5d19fffe9b1846ba07a5ce11eed742adb  cargo-project-tools-aarch64-apple-darwin
+c9fee967d84cf9515a978d577bebc4b00422ede695e24a66abe0cea20aa9a0ff  cargo-project-tools-x86_64-pc-windows-msvc.exe
