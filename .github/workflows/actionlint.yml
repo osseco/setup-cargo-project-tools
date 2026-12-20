@@ -36,6 +36,10 @@ jobs:
           sarif_file: actionlint.sarif
           category: actionlint
       - name: Fail on findings
-        env:
-          IMAGE: docker.io/rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
-        run: docker run --rm -v "$PWD:/src" -w /src "$IMAGE" -config-file .github/actionlint.yaml .github/workflows/*.yml
+        run: |
+          set -euo pipefail
+          count="$(jq '[.runs[].results[]?] | length' actionlint.sarif)"
+          if [ "$count" -ne 0 ]; then
+            echo "actionlint reported $count finding(s)" >&2
+            exit 1
+          fi
