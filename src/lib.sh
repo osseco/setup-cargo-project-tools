@@ -192,8 +192,9 @@ cpt_sandbox_mode() {
 # cpt_check_image <image>: a container image reference, name[:tag][@digest],
 # with nothing a shell or docker could read as anything else.
 cpt_check_image() {
+  local what="${2:-input container-image}"
   if [[ ! "$1" =~ ^[a-z0-9][a-z0-9./_-]*(:[A-Za-z0-9._-]+)?(@sha256:[0-9a-f]{64})?$ ]]; then
-    cpt_error "input container-image must be an image reference like name:tag@sha256:<digest>; got '$1'"
+    cpt_error "$what must be an image reference like name:tag@sha256:<digest>; got '$1'"
     return 1
   fi
 }
@@ -201,13 +202,18 @@ cpt_check_image() {
 # cpt_container_image <os-release file> <images file>: the pinned default
 # image for this distro release, from ID and VERSION_CODENAME.
 cpt_container_image() {
-  local id codename key image
+  local id codename key image count
   id="$(sed -n 's/^ID=//p' "$1" | tr -d '"')"
   codename="$(sed -n 's/^VERSION_CODENAME=//p' "$1" | tr -d '"')"
   key="$id:$codename"
   image="$(awk -v key="$key" '$1 == key { print $2 }' "$2")"
-  if [[ -z "$id" || -z "$codename" || -z "$image" ]]; then
+  count="$(awk -v key="$key" '$1 == key { n++ } END { print n + 0 }' "$2")"
+  if [[ -z "$id" || -z "$codename" || "$count" == 0 || -z "$image" ]]; then
     cpt_error "no default build image for '$key'. Set container-image to an image with cc and the runner's glibc, or set sandbox: cpt."
+    return 1
+  fi
+  if [[ "$count" != 1 ]]; then
+    cpt_error "$2 pins $count build images for '$key'; keep exactly one"
     return 1
   fi
   printf '%s\n' "$image"
