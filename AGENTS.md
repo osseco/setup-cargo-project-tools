@@ -4,11 +4,11 @@ How AI agents work in this repository. What the action does, and how to use it: 
 
 ## Commits
 
-Agents commit on a feature branch, publish it with `savant-publish`, and open the pull request with `gh`. The maintainer reviews and merges. `savant-publish` recreates the commits through the GitHub API as the App, so GitHub signs them and the local author identity doesn't survive.
+The maintainer reviews and merges every pull request.
 
 - Never commit or push to `main`. Work on a `type/short_description` branch (see [Branches](#branches)).
 - One change per branch and pull request. Stage explicit paths (`git add <path>…`, never `git add -A` or `git add .`).
-- Don't rewrite history (`rebase`, `reset --hard`, `commit --amend`, force pushes) unless the maintainer asks for it. After a requested rebase or amend, republish with `savant-publish --force`.
+- Don't rewrite history (`rebase`, `reset --hard`, `commit --amend`, force pushes) unless the maintainer asks for it.
 
 Messages use [Conventional Commits](https://www.conventionalcommits.org/):
 
