@@ -164,6 +164,12 @@ expect_out "sandbox required on macos" require cpt_sandbox_mode macOS
 expect_out "sandbox left to the project on linux" "" cpt_sandbox_mode Linux
 expect_out "sandbox left to the project on windows" "" cpt_sandbox_mode Windows
 if [[ "$(cpt_token)" =~ ^[0-9a-f]{32}$ ]]; then pass "token is 32 hex digits"; else fail "token shape"; fi
+saved_path="$PATH"
+mkdir -p "$tmp/no-tools"
+# shellcheck disable=SC2123 # the test needs a PATH without od
+PATH="$tmp/no-tools"
+if cpt_token >/dev/null 2>&1; then fail "token without od"; else pass "token without od fails"; fi
+PATH="$saved_path"
 token_a="$(cpt_token)"
 token_b="$(cpt_token)"
 if [[ "$token_a" != "$token_b" ]]; then pass "tokens differ"; else fail "tokens repeat"; fi

@@ -219,8 +219,17 @@ cpt_container_image() {
 
 # cpt_token: a random hex token, for ::stop-commands::.
 cpt_token() {
-  od -An -N16 -tx1 /dev/urandom | tr -d ' \n'
-  printf '\n'
+  local token
+  if ! command -v od >/dev/null 2>&1; then
+    cpt_error "od is required to make the stop-commands token"
+    return 1
+  fi
+  token="$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+  if [[ ! "$token" =~ ^[0-9a-f]{32}$ ]]; then
+    cpt_error "could not read a random stop-commands token"
+    return 1
+  fi
+  printf '%s\n' "$token"
 }
 
 # cpt_run_recorded <records file> <command>...: runs the command with its
