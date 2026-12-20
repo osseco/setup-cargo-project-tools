@@ -23,6 +23,10 @@ source "$REPO_ROOT/scripts/release-lib.sh"
 
 readonly IMAGES="$REPO_ROOT/container-images"
 
+for tool in docker jq; do
+  command -v "$tool" >/dev/null 2>&1 || { echo "$tool is required" >&2; exit 1; }
+done
+
 releases=()
 while IFS= read -r key; do
   releases+=("$key")
@@ -30,6 +34,8 @@ done < <({ cpt_image_keys "$IMAGES"; printf '%s\n' "$@"; } | awk 'NF && !seen[$0
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
+images="$tmp/container-images"
+cp "$IMAGES" "$images"
 
 for key in "${releases[@]}"; do
   if [[ ! "$key" =~ ^ubuntu:[a-z]+$ ]]; then
@@ -40,8 +46,9 @@ for key in "${releases[@]}"; do
   if ! digest="$(cpt_index_digest "$tmp/manifest.json")"; then
     cpt_error "buildpack-deps:$codename is not a multi-arch index with linux/amd64 and linux/arm64 images"
   fi
-  cpt_set_image "$IMAGES" "$key" "buildpack-deps:$codename@$digest"
+  cpt_set_image "$images" "$key" "buildpack-deps:$codename@$digest"
   printf '%s buildpack-deps:%s@%s\n' "$key" "$codename" "$digest"
 done
 
+mv "$images" "$IMAGES"
 bash "$REPO_ROOT/test/run.sh" >/dev/null
