@@ -162,7 +162,9 @@ expect_out "sandbox required on macos" require cpt_sandbox_mode macOS
 expect_out "sandbox left to the project on linux" "" cpt_sandbox_mode Linux
 expect_out "sandbox left to the project on windows" "" cpt_sandbox_mode Windows
 if [[ "$(cpt_token)" =~ ^[0-9a-f]{32}$ ]]; then pass "token is 32 hex digits"; else fail "token shape"; fi
-if [[ "$(cpt_token)" != "$(cpt_token)" ]]; then pass "tokens differ"; else fail "tokens repeat"; fi
+token_a="$(cpt_token)"
+token_b="$(cpt_token)"
+if [[ "$token_a" != "$token_b" ]]; then pass "tokens differ"; else fail "tokens repeat"; fi
 
 : >"$tmp/run.jsonl"
 out="$(cpt_run_recorded "$tmp/run.jsonl" sh -c 'echo "{\"kind\":\"x\"}"; echo "::error::from a crate" >&2; exit 3' 2>&1)"
