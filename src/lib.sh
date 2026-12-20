@@ -87,10 +87,8 @@ cpt_all_assets() {
 
 # cpt_pinned_version <version file>: X.Y.Z from the first line.
 cpt_pinned_version() {
-  local version
-  if ! IFS= read -r version <"$1"; then
-    version=""
-  fi
+  local version=""
+  IFS= read -r version <"$1" || true
   version="${version%$'\r'}"
   if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     cpt_error "$1 does not hold an X.Y.Z version; got '$version'"
