@@ -1,5 +1,11 @@
 # setup-cargo-project-tools
 
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=osseco_setup-cargo-project-tools&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=osseco_setup-cargo-project-tools)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/osseco/setup-cargo-project-tools/badge)](https://scorecard.dev/viewer/?uri=github.com/osseco/setup-cargo-project-tools)
+[![Release](https://github.com/osseco/setup-cargo-project-tools/actions/workflows/release.yml/badge.svg)](https://github.com/osseco/setup-cargo-project-tools/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/osseco/setup-cargo-project-tools)](https://github.com/osseco/setup-cargo-project-tools/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-blue)](#license)
+
 A GitHub Action that installs [cargo-project-tools](https://github.com/osseco/cargo-project-tools), builds your project's tools with it, and can audit their locks. It replaces the cache, install and `PATH` steps from the [cargo-project-tools CI guide](https://osseco.github.io/cargo-project-tools/docs/ci) with one step.
 
 This version of the action installs cargo-project-tools <!-- cargo-project-tools-version -->5.6.0<!-- /cargo-project-tools-version -->.
