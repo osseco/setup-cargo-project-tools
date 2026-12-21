@@ -1,0 +1,3 @@
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0190"
+reason = "Included for testing, it should be identified by application"
