@@ -3,6 +3,6 @@
 # libc headers; the same release as the runner means the same glibc as the
 # toolchain mounted into it and the runner that runs the binaries. Pinned by
 # multi-arch index digest. See CONTRIBUTING.md for updating them.
-ubuntu:jammy buildpack-deps:jammy@sha256:f6888b4f81536129570b713b5c873e20e2df77172aaf485eda18b9226216cc9d
-ubuntu:noble buildpack-deps:noble@sha256:a4263e5271f82031e7f6697f9ffa0321e70686399465539defaf8b4a3bb3cbb0
-ubuntu:resolute buildpack-deps:resolute@sha256:194c70abaf37ac12f2aadca115308af03f90cbf60c1ffbd3afc4a7a451f65368
+ubuntu:jammy buildpack-deps:jammy@sha256:222f1e60e65364f1cc494aedd1dee4ae0cf065d158d9f5e7aca0e72d1be82f2d
+ubuntu:noble buildpack-deps:noble@sha256:42e7fbab75ab3c113e5073aea57167119b3721103eeb803d6313f98fd1d58425
+ubuntu:resolute buildpack-deps:resolute@sha256:ccc22d6d902960f8ce4c118f62c63e85cd8ea58203f9726aadb312abef6699dc
